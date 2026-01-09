@@ -5,20 +5,30 @@ import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { defaultConfig } from '@tamagui/config/v4';
+import { createTamagui } from '@tamagui/core';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { TamaguiProvider } from 'tamagui';
+
+export const tamaguiConfig = createTamagui(defaultConfig)
+
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
+
+    <TamaguiProvider config={tamaguiConfig}>
       <StatusBar style="auto" />
-    </ThemeProvider>
+      <ThemeProvider value={colorScheme === 'dark' && false ? DarkTheme : DefaultTheme}>
+        <SafeAreaView style={{ flex: 1 }}>
+          <Stack>
+            <Stack.Screen name="index" options={{ headerShown: false }} />
+            <Stack.Screen name="Counter" options={{ presentation: 'modal', animation: 'none', headerShown: false }} />
+          </Stack>
+
+        </SafeAreaView>
+      </ThemeProvider>
+    </TamaguiProvider>
   );
 }
